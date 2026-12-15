@@ -1,0 +1,39 @@
+{
+  "name": "foto-annuncio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "set -a; . $HOME/.local/share/foto-annuncio/env; set +a; next dev -H 127.0.0.1 -p 3110",
+    "build": "node --env-file=$HOME/.local/share/foto-annuncio/env node_modules/next/dist/bin/next build",
+    "start": "node --env-file=$HOME/.local/share/foto-annuncio/env node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3110",
+    "script": "node --env-file=$HOME/.local/share/foto-annuncio/env --conditions=react-server --import tsx",
+    "db:genera": "drizzle-kit generate",
+    "db:migra": "npm run -s script scripts/migra.ts",
+    "db:semina": "npm run -s script scripts/semina.ts",
+    "utente": "npm run -s script scripts/utente.ts",
+    "tipi": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.21.0",
+    "@libsql/client": "0.18.0",
+    "better-auth": "1.7.30",
+    "drizzle-orm": "0.45.4",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "drizzle-kit": "0.31.11",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}
