@@ -1,7 +1,6 @@
 "use server";
 import { azione } from "@/lib/azione";
 import { ErroreApp } from "@/lib/risultato";
-import { eliminaFile } from "@/modules/foto/interno";
 import { versoRiga } from "./converti";
 import { occupatoOAssente, trovaAnnuncio } from "./interno";
 import { aggiorna } from "./lavoro-query";
@@ -25,9 +24,7 @@ export const aggiornaAnnuncio = azione(modifica, async ({ annuncioId, ...valori 
 });
 
 export const eliminaAnnuncio = azione(idAnnuncio, async ({ annuncioId }, utenteId) => {
-  const fotoIds = await elimina(utenteId, annuncioId);
-  if (!fotoIds) throw new ErroreApp("non_trovato");
-  await eliminaFile(fotoIds);
+  if (!(await elimina(utenteId, annuncioId))) throw new ErroreApp("non_trovato");
   return null;
 });
 

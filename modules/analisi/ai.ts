@@ -38,7 +38,7 @@ const chiama = <S extends z.ZodType>({ istruzioni, schema, dati, immagini = [] }
 // dati: null = nessuna risposta utile (rifiuto, risposta tagliata, forma sbagliata, servizio fermo).
 export const chiedi = async <S extends z.ZodType>(domanda: Domanda<S>) => {
   if (env.AI_SIMULATA) {
-    return { dati: domanda.schema.parse(await simula(domanda.schema)), tokenIngresso: 0, tokenUscita: 0 };
+    return { dati: domanda.schema.parse(await simula(domanda.schema, domanda.dati)), tokenIngresso: 0, tokenUscita: 0 };
   }
   try {
     const r = await chiama(domanda);

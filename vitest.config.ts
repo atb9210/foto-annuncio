@@ -14,7 +14,6 @@ export default defineConfig({
     // Database e foto temporanei, AI simulata: i test non toccano mai quelli veri.
     env: {
       DATABASE_URL: `file:${cartella}/prova.db`,
-      CARTELLA_FOTO: `${cartella}/foto`,
       BETTER_AUTH_SECRET: "solo-per-i-test-solo-per-i-test-00",
       BETTER_AUTH_URL: "http://localhost:3110",
       AI_SIMULATA: "1",

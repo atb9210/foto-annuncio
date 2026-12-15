@@ -12,9 +12,30 @@ export const controlla = (f: File) => {
   return null;
 };
 
+const GRANDE = 4 * 1024 * 1024;
+const LATO = 2048; // lo stesso che salva il server
+
+// L'hosting accetta circa 4,5 MB per richiesta: le foto più pesanti si riducono prima dell'invio.
+const alleggerisci = async (f: File): Promise<Blob> => {
+  if (f.size <= GRANDE) return f;
+  const foto = await createImageBitmap(f);
+  const scala = Math.min(1, LATO / Math.max(foto.width, foto.height));
+  const tela = document.createElement("canvas");
+  tela.width = Math.round(foto.width * scala);
+  tela.height = Math.round(foto.height * scala);
+  const c = tela.getContext("2d")!;
+  c.fillStyle = "#fff"; // i PNG trasparenti diventano bianchi, come sul server
+  c.fillRect(0, 0, tela.width, tela.height);
+  c.drawImage(foto, 0, 0, tela.width, tela.height);
+  foto.close();
+  return new Promise((ok, no) => tela.toBlob((b) => (b ? ok(b) : no()), "image/jpeg", 0.9));
+};
+
 /** Una foto per richiesta; il corpo è il file. Restituisce il testo d'errore o null. */
 export const carica = async (annuncioId: string, f: File) => {
-  const r = await fetch(`/api/foto?annuncioId=${annuncioId}`, { method: "POST", body: f }).catch(() => null);
+  const corpoFoto = await alleggerisci(f).catch(() => null);
+  if (!corpoFoto) return `«${f.name}» non si apre: prova con un'altra foto.`;
+  const r = await fetch(`/api/foto?annuncioId=${annuncioId}`, { method: "POST", body: corpoFoto }).catch(() => null);
   if (!r) return "Connessione assente: riprova tra poco.";
   const corpo = (await r.json().catch(() => null)) as Risultato<Foto> | null;
   if (corpo?.ok) return null;

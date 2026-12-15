@@ -37,7 +37,7 @@ test("si accettano solo JPEG, PNG e WebP veri, entro byte e pixel", async () => 
   for (const buona of [sharp({ create: vuoto }).png(), sharp({ create: vuoto }).webp()]) {
     expect((await carica(id, new Uint8Array(await buona.toBuffer()))).status).toBe(200);
   }
-  expect(file()).toHaveLength(4);
+  expect(await file()).toHaveLength(4);
 });
 
 test("un corpo senza fine si interrompe al limite", async () => {
@@ -61,5 +61,5 @@ test("massimo 8 foto anche con caricamenti contemporanei", async () => {
   expect(esiti.sort()).toEqual([...Array(8).fill(200), ...Array(4).fill(409)]);
   const { foto: righe } = dati(await leggiAnnuncio({ annuncioId: id }));
   expect(righe.map((f) => f.ordine)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
-  expect(file()).toHaveLength(16);
+  expect(await file()).toHaveLength(16);
 });

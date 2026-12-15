@@ -9,6 +9,8 @@ const intestazioni = [
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: import.meta.dirname },
+  // La demo legge le foto finte dal disco: vanno copiate insieme alla funzione.
+  outputFileTracingIncludes: { "/api/demo": ["./dati-finti/*.jpg"] },
   headers: async () => [{ source: "/:path*", headers: intestazioni }],
 };
 

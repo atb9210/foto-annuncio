@@ -2,7 +2,6 @@
 import { azione } from "@/lib/azione";
 import { ErroreApp } from "@/lib/risultato";
 import { trovaAnnuncio } from "@/modules/annunci/interno";
-import { eliminaFile } from "./file";
 import { elimina, riordina } from "./query";
 import { idFoto, ordine } from "./validazione";
 
@@ -19,6 +18,5 @@ export const ordinaFoto = azione(ordine, async ({ annuncioId, fotoIds }, utenteI
 export const eliminaFoto = azione(idFoto, async ({ fotoId }, utenteId) => {
   const eliminata = await elimina(utenteId, fotoId);
   if (!eliminata) throw new ErroreApp("non_trovato");
-  await eliminaFile([fotoId]);
   return trovaAnnuncio(utenteId, eliminata.annuncioId);
 });

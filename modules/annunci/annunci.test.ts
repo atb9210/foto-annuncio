@@ -66,5 +66,5 @@ test("eliminare toglie testi, righe delle foto e file, solo di quell'annuncio", 
   expect(await eliminaAnnuncio({ annuncioId: via.id })).toEqual({ ok: true, dati: null });
   expect(await db.select().from(testo)).toEqual([]);
   expect((await db.select().from(foto)).map((r) => r.id)).toEqual([f.id]);
-  expect(file().sort()).toEqual([`${f.id}-grande.jpg`, `${f.id}-piccola.jpg`]);
+  expect(await file()).toEqual([`${f.id}-grande`, `${f.id}-piccola`]);
 });

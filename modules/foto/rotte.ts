@@ -4,10 +4,9 @@ import { azione } from "@/lib/azione";
 import { ErroreApp } from "@/lib/risultato";
 import { trovaAnnuncio } from "@/modules/annunci/interno";
 import { idAnnuncio } from "@/modules/annunci/validazione";
-import { eliminaFile, leggiFile, scriviFile } from "./file";
 import { prepara } from "./immagine";
 import { leggiCorpo } from "./lettura";
-import { esiste, inserisci } from "./query";
+import { esiste, inserisci, leggiFile } from "./query";
 import type { Foto } from "./tipi";
 import { fotoETaglia, MASSIMO_FOTO } from "./validazione";
 
@@ -21,19 +20,15 @@ export const caricaFoto = (richiesta: Request) =>
     await controllaPosto(utenteId, annuncioId); // prima di leggere 10 MB per niente
     const { file, larghezza, altezza } = await prepara(await leggiCorpo(richiesta));
     const id = crypto.randomUUID();
-    try {
-      await scriviFile(id, file);
-      const riga = await inserisci(utenteId, annuncioId, { id, larghezza, altezza });
-      if (riga) return { id, ordine: riga.ordine, larghezza, altezza };
-      await controllaPosto(utenteId, annuncioId);
-      throw new ErroreApp("troppe_foto");
-    } catch (e) {
-      await eliminaFile([id]);
-      throw e;
-    }
+    const riga = await inserisci(utenteId, annuncioId, { id, larghezza, altezza, file });
+    if (riga) return { id, ordine: riga.ordine, larghezza, altezza };
+    await controllaPosto(utenteId, annuncioId);
+    throw new ErroreApp("troppe_foto");
   });
 
 export const scaricaFoto = azione(fotoETaglia, async ({ fotoId, taglia }, utenteId) => {
   if (!(await esiste(utenteId, fotoId))) throw new ErroreApp("non_trovato");
-  return leggiFile(fotoId, taglia);
+  const file = await leggiFile(fotoId, taglia);
+  if (!file) throw new ErroreApp("non_trovato");
+  return file;
 });

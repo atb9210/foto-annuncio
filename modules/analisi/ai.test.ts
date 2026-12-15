@@ -19,7 +19,7 @@ beforeEach(() => create.mockReset());
 
 test("la richiesta usa schema ed effort, senza strumenti né parametri non ammessi", async () => {
   risponde(await buona());
-  expect(await chiedi(domanda)).toMatchObject({ dati: { marca: "Bosch" }, ...token });
+  expect(await chiedi(domanda)).toMatchObject({ dati: { marca: "Lumix" }, ...token });
   const [corpo, opzioni] = create.mock.calls[0]!;
   expect(Object.keys(corpo).sort()).toEqual(["max_tokens", "messages", "model", "output_config", "system"]);
   expect(corpo.output_config).toMatchObject({ effort: "low", format: { type: "json_schema" } });

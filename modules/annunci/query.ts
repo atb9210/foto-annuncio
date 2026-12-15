@@ -1,7 +1,6 @@
 import "server-only";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { foto } from "@/modules/foto/schema";
 import { annuncio, testo } from "./schema";
 import type { StatoAnnuncio, Testo } from "./tipi";
 
@@ -41,12 +40,6 @@ export const scriviTesto = (annuncioId: string, t: Testo) =>
     set: { titolo: t.titolo, descrizione: t.descrizione },
   });
 
-// Insieme: gli id servono per cancellare i file, righe e testi spariscono in cascata.
-export const elimina = async (utenteId: string, id: string) => {
-  const [righe, eliminati] = await db.batch([
-    db.select({ id: foto.id }).from(foto)
-      .innerJoin(annuncio, eq(annuncio.id, foto.annuncioId)).where(suo(utenteId, id)),
-    db.delete(annuncio).where(suo(utenteId, id)).returning({ id: annuncio.id }),
-  ]);
-  return eliminati.length ? righe.map((f) => f.id) : null;
-};
+// Testi, foto e file spariscono in cascata.
+export const elimina = async (utenteId: string, id: string) =>
+  (await db.delete(annuncio).where(suo(utenteId, id)).returning({ id: annuncio.id })).length > 0;

@@ -1,13 +1,12 @@
-import { readdirSync, rmSync } from "node:fs";
 import sharp from "sharp";
 import { vi } from "vitest";
 import { POST } from "@/app/api/foto/route";
 import type { Annuncio, Campo, Foto, Oggetto, Risultato } from "@/lib/contratto";
 import { creaAnnuncio } from "@/lib/contratto";
 import { db } from "@/lib/db";
-import { env } from "@/lib/env";
 import { utente } from "@/lib/sessione";
 import { user } from "@/modules/accessi/schema";
+import { fotoFile } from "@/modules/foto/schema";
 
 export const ORIGINE = "http://localhost:3110";
 
@@ -16,7 +15,6 @@ export const entra = (id: string | null) =>
 
 // Due utenti nuovi, nessun annuncio e nessuna foto: il resto sparisce in cascata con gli utenti.
 export const daCapo = async () => {
-  rmSync(env.CARTELLA_FOTO, { recursive: true, force: true });
   await db.delete(user);
   const date = { createdAt: new Date(), updatedAt: new Date() };
   await db.insert(user).values(["anna", "bruno"].map((id) => ({ id, name: id, email: `${id}@prova.it`, ...date })));
@@ -51,13 +49,10 @@ export const pronto = async (note = "") => {
   return { annuncioId: a.id };
 };
 
-export const file = () => {
-  try {
-    return readdirSync(env.CARTELLA_FOTO);
-  } catch {
-    return [];
-  }
-};
+// I file salvati, per esempio «<id>-grande».
+export const file = async () =>
+  (await db.select({ id: fotoFile.fotoId, taglia: fotoFile.taglia }).from(fotoFile))
+    .map((f) => `${f.id}-${f.taglia}`).sort();
 
 const campo = (valore: string | null, confermato = false): Campo => ({ valore, confermato });
 

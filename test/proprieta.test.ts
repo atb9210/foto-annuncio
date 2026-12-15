@@ -46,14 +46,14 @@ test("l'elenco delle prove comprende tutte le funzioni del contratto", () => {
 test.each([["un altro utente", "bruno", "non_trovato"], ["nessuno", null, "non_autorizzato"]])(
   "con %s nessuna funzione tocca i dati di Anna", async (_, chi, errore) => {
     const { id, fotoId } = await preparaAnna();
-    const prima = [await contratto.leggiAnnuncio({ annuncioId: id }), file()];
+    const prima = [await contratto.leggiAnnuncio({ annuncioId: id }), await file()];
     entra(chi);
     const prove = { ...suDati(id, fotoId), ...(chi ? {} : senzaId) };
     for (const [nome, prova] of Object.entries(prove)) {
       expect([nome, await prova()]).toEqual([nome, { ok: false, errore }]);
     }
     entra("anna");
-    expect([await contratto.leggiAnnuncio({ annuncioId: id }), file()]).toEqual(prima);
+    expect([await contratto.leggiAnnuncio({ annuncioId: id }), await file()]).toEqual(prima);
   });
 
 test("foto di un altro dentro un annuncio proprio", async () => {

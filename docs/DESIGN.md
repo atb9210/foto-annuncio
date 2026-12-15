@@ -1,6 +1,6 @@
 # Design
 
-App di lavoro, usata soprattutto dal telefono: da 1 a 8 foto a titolo e descrizione per eBay, Subito e Vinted. Solo tema chiaro. Mockup approvati: `~/condivisa/foto-annuncio-design/` (PROPOSTA.md vale più delle immagini).
+App di lavoro, usata soprattutto dal telefono: da 1 a 8 foto a titolo e descrizione per eBay, Subito e Vinted. Solo tema chiaro.
 
 **Idea: il cartellino.** Il giallo evidenziatore segna ciò che va ancora controllato, il blu ciò che è confermato. Il segno riconoscibile è il cartellino a linea (`Icona cartellino`), nel logo e accanto a ogni titolo di pagina.
 
