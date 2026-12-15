@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Foto annuncio, scheda</title>
+<style>
+@font-face { font-family: Hanken; src: url(../frontend/fonts/HankenGrotesk.ttf); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Hanken, sans-serif; color: #14181F; width: 210mm; height: 297mm; padding: 14mm 15mm 10mm; font-size: 10pt; line-height: 1.42; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; gap: 6mm; }
+header img { width: 22mm; height: 22mm; border-radius: 5mm; }
+h1 { font-size: 26pt; font-weight: 800; line-height: 1.1; }
+header p { color: #5B6573; font-size: 12pt; }
+.foto { margin: 6mm 0 5mm; width: 100%; height: 92mm; object-fit: cover; object-position: top; border-radius: 4mm; }
+.griglia { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 6mm; }
+h2 { color: #2740C9; font-size: 12pt; font-weight: 700; margin-bottom: 1.5mm; }
+ul { padding-left: 4.5mm; }
+li { margin-bottom: 0.6mm; }
+table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+td { padding: 1.4mm 0; border-top: 0.3mm solid #E1E5EB; }
+td:last-child { text-align: right; white-space: nowrap; }
+b.giallo { background: #FFF4CC; padding: 0 1mm; }
+footer { margin-top: auto; padding-top: 3mm; border-top: 0.3mm solid #E1E5EB; color: #5B6573; font-size: 7.5pt; }
+</style></head><body>
+<header><img src="immagini/logo.png" alt=""><div><h1>Foto annuncio</h1><p>Dalle foto all'annuncio, senza scrivere.</p></div></header>
+<img class="foto" src="immagini/scheda-telefono.png" alt="Annunci, controllo dei dati e testi sul telefono">
+<div class="griglia">
+  <section><h2>Il problema</h2><p>Chi vende oggetti usati su più siti scrive lo stesso annuncio più volte, ognuno con i suoi limiti. Un difetto dimenticato o una marca sbagliata diventano una contestazione.</p></section>
+  <section><h2>La soluzione</h2><p>Da 1 a 8 foto e due righe di note. L'AI propone i dati, tu tocchi «Giusto» o «Correggi»: nei testi per eBay, Subito e Vinted entra <b class="giallo">solo ciò che hai confermato</b>. Pubblichi tu.</p></section>
+  <section><h2>Il mercato</h2><p><b>Nel 2025 in Italia l'usato vale 27,2 miliardi di euro</b>, l'1,2% del PIL (Ipsos Doxa per Subito). Comprende auto e vendite di persona: quanti scrivano annunci su più siti è da misurare.</p>
+    <table><tr><td>Voolist, 25 annunci con l'AI</td><td>da 19,99 $ al mese</td></tr><tr><td>Nifty, annunci su più siti</td><td>da 35,99 $ al mese</td></tr></table></section>
+  <section><h2>Com'è fatto</h2><ul><li>Next.js 16, TypeScript, SQLite, Drizzle, Better Auth, Claude</li><li>Circa 3.100 righe, massimo 80 per file</li><li>47 test automatici; ogni query filtra per proprietario</li><li>Foto ricodificate all'arrivo: niente GPS né dati nascosti</li></ul></section>
+  <section><h2>A che punto è</h2><p>Prototipo funzionante: annunci, foto, controllo dei dati, testi e profilo, con dati finti. Nella demo l'AI è simulata.</p></section>
+  <section><h2>Prossimi passi</h2><ul><li>Prova con l'AI vera su 20 oggetti</li><li>Verifica dei limiti di Subito e Vinted</li><li>Prova con 5 venditori, per capire se e quanto pagherebbero</li></ul></section>
+</div>
+<footer>Fonti: QN Economia, Osservatorio Second Hand Economy 2025 di Ipsos Doxa per Subito; voolist.com e nifty.ai, prezzi letti il 15/12/2026 (Nifty: pagamento annuale). Progetto indipendente, non affiliato a eBay, Subito o Vinted. Annunci e foto nelle immagini sono inventati.</footer>
+</body></html>
