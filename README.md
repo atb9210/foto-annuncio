@@ -4,6 +4,12 @@
 
 **Dalle foto di un oggetto usato all'annuncio per eBay, Subito e Vinted.** L'AI propone, tu confermi: nei testi entra solo ciò che hai confermato.
 
+## Prova la demo
+
+**[foto-annuncio.vercel.app](https://foto-annuncio.vercel.app)**
+
+Si entra senza registrarsi: ogni visitatore riceve un account di prova con annunci di esempio. LAI è simulata, quindi i testi sono desempio. **Non caricare foto con dati personali.** I dati di prova vengono cancellati ogni notte.
+
 | | |
 |---|---|
 | **Problema** | Scrivere lo stesso annuncio tre volte, ogni sito con i suoi limiti |
