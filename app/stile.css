@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Significato di ogni colore: DESIGN.md */
+@theme {
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --color-marca: #2740c9;
+  --color-marca-scura: #14206b;
+  --color-marca-tenue: #e8ecfc;
+  --color-giallo: #ffd23f;
+  --color-giallo-tenue: #fff4cc;
+  --color-inchiostro: #14181f;
+  --color-tenue: #5b6573;
+  --color-fondo: #f6f7f9;
+  --color-linea: #e1e5eb;
+  --color-bordo: #8a93a1;
+  --color-pericolo: #b42318;
+  --color-pericolo-tenue: #fdecea;
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--color-linea); }
+  ::selection { background: #c9d2f8; }
+  :focus-visible { outline: 2px solid var(--color-marca); outline-offset: 2px; }
+  button { min-height: 2.75rem; min-width: 2.75rem; } /* 44 px: comodi col dito */
+  button:not(:disabled) { cursor: pointer; }
+  input, textarea, select { accent-color: var(--color-marca); caret-color: var(--color-marca); }
+  ::placeholder { color: var(--color-tenue); opacity: 1; }
+}
+
+@utility campo {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-bordo);
+  border-radius: 0.625rem;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem; /* sotto 16 px iPhone ingrandisce la pagina */
+  &:focus { border-color: var(--color-marca); outline: 2px solid var(--color-marca); outline-offset: -1px; }
+}
+
+@utility pulsante {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--color-bordo);
+  border-radius: 0.625rem;
+  background: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: background-color 150ms;
+  &:hover:not(:disabled) { background: var(--color-fondo); }
+  &:disabled { opacity: 0.55; }
+}
+
+@utility pulsante-pieno {
+  border-color: transparent;
+  background: var(--color-marca);
+  color: #fff;
+  &:hover:not(:disabled) { background: var(--color-marca-scura); }
+}
+
+@utility pulsante-giusto {
+  border-color: var(--color-marca);
+  color: var(--color-marca);
+  &:hover:not(:disabled) { background: var(--color-marca-tenue); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

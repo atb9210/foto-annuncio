@@ -1,9 +1,10 @@
 # Foto → annuncio
 
-Da 1 a 8 foto a un annuncio per eBay, Subito e Vinted. Oggi c'è il **backend**; le pagine arrivano con il frontend.
+Da 1 a 8 foto a un annuncio per eBay, Subito e Vinted. Backend e frontend (pagine per telefono e computer).
 
 - Cosa fa e perché: [PIANO.md](PIANO.md)
 - Differenze dal progetto di riferimento: [ARCHITETTURA.md](ARCHITETTURA.md)
+- Aspetto, colori e componenti: [DESIGN.md](DESIGN.md)
 
 ## Moduli
 
@@ -15,6 +16,18 @@ Da 1 a 8 foto a un annuncio per eBay, Subito e Vinted. Oggi c'è il **backend**;
 | `modules/analisi` | chiamate all'AI (`ai.ts` è l'unico che la chiama), istruzioni, risposte simulate |
 | `modules/consumi` | unità del mese e token spesi |
 | `modules/profilo` | stile dei testi e limite mensile |
+
+## Pagine
+
+| Percorso | Cosa c'è |
+|---|---|
+| `/accedi` | password, poi codice o codice di recupero se la 2FA è attiva |
+| `/annunci` | elenco con foto, titolo, stato e prezzo; «Nuovo annuncio» |
+| `/annunci/nuovo` | da 1 a 8 foto e note |
+| `/annunci/<id>` | senza dati: foto e analisi; poi schede «Dati» (conferma, domande, prezzo, note) e «Testi» (un sito alla volta, Copia, Scarica foto, stato, elimina) |
+| `/profilo` | annunci rimasti, stile dei testi, 2FA facoltativa, uscita |
+
+Le pagine stanno in `app/`, i componenti in `frontend/components/<area>/`, hook e funzioni in `frontend/lib/`, il carattere in `frontend/fonts/`. Tailwind 4 è installato (stesse versioni di Seguito).
 
 ## Comandi
 
@@ -44,7 +57,7 @@ In `~/.local/share/foto-annuncio/env` (permessi 600), insieme a database e foto:
 ## Per il frontend
 
 Usa solo `@/lib/contratto`, `@/lib/auth-client` e le rotte `/api/foto`. Ogni funzione restituisce `{ ok: true, dati }` oppure `{ ok: false, errore }` e non lancia errori dell'app.
-Tailwind non è installato: se serve, usa le versioni di `seguito`.
+Tailwind 4 è installato; `app/stile.css` ha i colori (vedi DESIGN.md).
 
 ### Accesso
 

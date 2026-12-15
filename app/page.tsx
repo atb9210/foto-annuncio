@@ -1,4 +1,5 @@
-// Segnaposto: le pagine arrivano con il frontend.
+import { redirect } from "next/navigation";
+
 export default function Inizio() {
-  return <p>Foto annuncio</p>;
+  redirect("/annunci");
 }

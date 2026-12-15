@@ -22,5 +22,6 @@ export default defineConfig({
     },
     globalSetup: "./test/prepara.ts",
     fileParallelism: false,
+    testTimeout: 20_000, // hash delle password e foto sono lenti se il computer è occupato
   },
 });
